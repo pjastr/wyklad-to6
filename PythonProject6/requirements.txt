@@ -1,0 +1,6 @@
+selenium==4.25.0
+pytest==8.3.3
+pytest-cov==5.0.0
+pytest-html-reporter
+sphinx
+sphinx-rtd-theme

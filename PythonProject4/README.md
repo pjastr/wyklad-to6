@@ -1,0 +1,130 @@
+### Selenium Page Object Model with pytest (Sauce Demo)
+
+This is a complete, minimal-yet-solid example of the Page Object Model (POM) implemented with Selenium and pytest.
+It uses the public demo site https://www.saucedemo.com/ as the application under test.
+
+#### Key Features
+- Page Object Model structure (pages + components) with a shared `BasePage`.
+- `pytest` fixtures for WebDriver lifecycle and configuration.
+- Browser selection via `--browser` (Chrome, Edge) and `--headless` CLI flags.
+- Uses Selenium Manager (built into Selenium 4) to auto-download and manage browser drivers — no external driver manager needed.
+- Example end-to-end tests: login, add to cart, sorting, logout.
+
+#### Requirements
+- Python 3.10+
+- Google Chrome or Microsoft Edge installed (choose with `--browser`).
+
+#### Setup
+```bash
+python -m venv .venv
+.venv\\Scripts\\activate
+pip install -r requirements.txt
+```
+
+#### How to run
+- Quick run (Chrome, headless):
+```bash
+pytest -m smoke --browser=chrome --headless
+```
+
+- Full regression (headed browser):
+```bash
+pytest -m regression --browser=chrome -ra
+```
+
+- Use Edge:
+```bash
+pytest -m smoke --browser=edge --headless
+```
+
+- Show live browser (no `--headless`):
+```bash
+pytest -k test_add_to_cart --browser=chrome -v
+```
+
+#### HTML Test Report (pytest-html)
+- This project is configured to generate an HTML report on every `pytest` run using `pytest-html`.
+- By default, the report is saved as `report.html` in the project root and is self-contained (embeds CSS/JS).
+
+Run tests (example):
+```bash
+pytest -m smoke --browser=chrome --headless
+```
+After the run, open the report:
+- Windows: double-click `report.html` in File Explorer, or
+```bash
+start report.html
+```
+
+Customize the output file/location:
+```bash
+pytest --html=reports\my_report.html --self-contained-html
+```
+
+Note: Default options are set in `pytest.ini` under `addopts`.
+
+#### Project Structure
+```
+.
+├─ pages/
+│  ├─ __init__.py
+│  ├─ base_page.py
+│  ├─ components/
+│  │  ├─ __init__.py
+│  │  └─ header.py
+│  ├─ login_page.py
+│  ├─ inventory_page.py
+│  └─ cart_page.py
+├─ tests/
+│  ├─ __init__.py
+│  ├─ conftest.py
+│  ├─ test_login.py
+│  ├─ test_add_to_cart.py
+│  ├─ test_sorting.py
+│  └─ test_logout.py
+├─ docs/
+│  └─ source/
+│     ├─ conf.py
+│     ├─ index.rst
+│     └─ api/
+│        ├─ index.rst
+│        └─ pages.rst
+├─ pytest.ini
+├─ requirements.txt
+└─ README.md
+```
+
+#### Documentation (Sphinx)
+This project includes Sphinx configuration to generate API docs from Python docstrings.
+
+- Install dependencies (includes Sphinx and the Read the Docs theme):
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+- Build HTML docs (Windows PowerShell):
+```bash
+sphinx-build -b html docs\source docs\build\html
+```
+
+- Open the docs:
+```bash
+start docs\build\html\index.html
+```
+
+If you edit or add docstrings, run the same build command again to regenerate the docs.
+
+#### Notes on the Demo Site
+Sauce Demo provides multiple user accounts. These tests use the standard valid credentials:
+- username: `standard_user`
+- password: `secret_sauce`
+
+If the site is slow, the `BasePage` uses smart waiting (`WebDriverWait`) to make tests more reliable.
+
+#### Extending
+- Add new Pages by inheriting from `BasePage` and putting page-specific locators and behaviors in a dedicated class.
+- Keep tests thin: only orchestrate page objects and perform assertions; put interactions in page classes.
+
+

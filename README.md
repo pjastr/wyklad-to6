@@ -1,2 +1,2 @@
-# wyklad-to6
+# to6
 
